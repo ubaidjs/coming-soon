@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon | Something Extraordinary</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter for a clean, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        black: '#0a0a0a',
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Keyframe Animations for staggered loading */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUpAnim 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        @keyframes fadeUpAnim {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Ambient background glow */
+        .ambient-glow {
+            position: absolute;
+            width: 50vw;
+            height: 50vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Noise overlay for texture */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center relative overflow-hidden antialiased selection:bg-white/20">
+    
+    <!-- Grain/Noise Texture overlay -->
+    <div class="noise"></div>
+
+    <!-- Animated Ambient Glow -->
+    <div class="ambient-glow animate-blob"></div>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 w-full max-w-3xl px-6 py-12 flex flex-col items-center text-center">
+        
+        <!-- Status Badge -->
+        <div class="fade-up inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs font-medium tracking-widest uppercase text-white/60 mb-8">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse"></span>
+            Coming Soon
+        </div>
+
+        <!-- Headline -->
+        <h1 class="fade-up delay-1 text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
+            We're quietly building something extraordinary.
+        </h1>
+
+      
+    </main>
+
+    <!-- Interactive Script -->
+    <script>
+        document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const input = document.getElementById('emailInput');
+            const msg = document.getElementById('successMsg');
+            
+            // Set Loading State
+            btn.disabled = true;
+            input.disabled = true;
+            btn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+            `;
+            
+            // Simulate API call (1.5 seconds)
+            setTimeout(() => {
+                // Reset form
+                btn.innerHTML = '<span>Notify Me</span>';
+                btn.disabled = false;
+                input.disabled = false;
+                input.value = '';
+                
+                // Show Success Message
+                msg.classList.remove('opacity-0', 'translate-y-2');
+                msg.classList.add('opacity-100', 'translate-y-0');
+                
+                // Hide message after 3.5 seconds
+                setTimeout(() => {
+                    msg.classList.remove('opacity-100', 'translate-y-0');
+                    msg.classList.add('opacity-0', 'translate-y-2');
+                }, 3500);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
